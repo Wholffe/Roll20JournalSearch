@@ -119,19 +119,69 @@ function toggleSearchMode(isFolderSearch) {
     filterEntries();
 }
 
+function expandAllFolders() {
+    const expandButtons = document.querySelectorAll('#journal .dd-folder > button[data-action="expand"]');
+    expandButtons.forEach(btn => {
+        if (btn.style.display !== "none") {
+            btn.click();
+        }
+    });
+}
+
+function collapseAllFolders() {
+    const collapseButtons = document.querySelectorAll('#journal .dd-folder > button[data-action="collapse"]');
+    collapseButtons.forEach(btn => {
+        if (btn.style.display !== "none") {
+            btn.click();
+        }
+    });
+}
+
+function createExpandCollapseButtons() {
+    const wrapper = document.createElement("div");
+    wrapper.style.margin = "5px";
+    wrapper.style.display = "flex";
+    wrapper.style.gap = "5px";
+
+    const expandBtn = document.createElement("button");
+    expandBtn.textContent = "Expand All";
+    expandBtn.style.padding = "3px 8px";
+    expandBtn.style.fontSize = "12px";
+    expandBtn.addEventListener("click", expandAllFolders);
+
+    const collapseBtn = document.createElement("button");
+    collapseBtn.textContent = "Collapse All";
+    collapseBtn.style.padding = "3px 8px";
+    collapseBtn.style.fontSize = "12px";
+    collapseBtn.addEventListener("click", collapseAllFolders);
+
+    wrapper.appendChild(expandBtn);
+    wrapper.appendChild(collapseBtn);
+
+    return wrapper;
+}
+
 function addSearchBox() {
     waitForElement("#vm_journal_creation_controls", (creationControls) => {
         if (!document.getElementById("journalSearch")) {
             const searchBox = createSearchBox();
             const modeSwitch = createModeSwitch();
-            
-            const container = document.createElement("div");
-            container.style.display = "flex";
-            container.style.alignItems = "center";
-            container.appendChild(searchBox);
-            container.appendChild(modeSwitch);
-            
-            creationControls.parentNode.insertBefore(container, creationControls);
+            const expandCollapse = createExpandCollapseButtons();
+
+            const searchContainer = document.createElement("div");
+            searchContainer.style.display = "flex";
+            searchContainer.style.alignItems = "center";
+            searchContainer.appendChild(searchBox);
+            searchContainer.appendChild(modeSwitch);
+
+            const controlContainer = document.createElement("div");
+            controlContainer.style.display = "flex";
+            controlContainer.style.justifyContent = "flex-end";
+            controlContainer.appendChild(expandCollapse);
+
+            creationControls.parentNode.insertBefore(controlContainer, creationControls);
+            creationControls.parentNode.insertBefore(searchContainer, creationControls);
+
             searchBox.addEventListener("keyup", filterEntries);
 
             toggleSearchMode(true);
