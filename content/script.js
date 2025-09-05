@@ -17,33 +17,24 @@ function createSearchBox() {
     searchBox.type = "text";
     searchBox.id = "journalSearch";
     searchBox.placeholder = "Search for item...";
-    searchBox.style.width = "95%";
-    searchBox.style.padding = "5px";
-    searchBox.style.margin = "5px auto";
-    searchBox.style.display = "block";
-    searchBox.style.border = "1px solid #ccc";
-    searchBox.style.borderRadius = "4px";
-    searchBox.style.fontSize = "14px";
-    
     return searchBox;
 }
 
 function createModeSwitch() {
     const modeSwitchWrapper = document.createElement("div");
-    modeSwitchWrapper.style.margin = "5px";
-
-    const label = document.createElement("label");
-    label.style.marginRight = "10px";
+    modeSwitchWrapper.classList.add("search-mode-toggle");
 
     const modeSwitch = document.createElement("input");
     modeSwitch.type = "checkbox";
     modeSwitch.id = "journalSearchModeSwitch";
-    modeSwitch.style.marginRight = "5px";
+
+    const label = document.createElement("label");
+    label.htmlFor = "journalSearchModeSwitch";
 
     modeSwitch.addEventListener("change", () => toggleSearchMode(modeSwitch.checked));
 
-    modeSwitchWrapper.appendChild(label);
     modeSwitchWrapper.appendChild(modeSwitch);
+    modeSwitchWrapper.appendChild(label);
 
     return modeSwitchWrapper;
 }
@@ -57,7 +48,7 @@ function searchFolders(filter) {
 
         const title = titleElement.textContent.toLowerCase();
         const matches = title.includes(filter);
-        
+
         if (matches) {
             showFullFolderHierarchy(folder);
         }
@@ -103,7 +94,7 @@ function searchEntries(filter) {
 
 function filterEntries() {
     const filter = document.getElementById("journalSearch").value.toLowerCase();
-    
+
     searchEntries(filter);
     if (searchByFolder) {
         searchFolders(filter);
@@ -139,20 +130,14 @@ function collapseAllFolders() {
 
 function createExpandCollapseButtons() {
     const wrapper = document.createElement("div");
-    wrapper.style.margin = "5px";
-    wrapper.style.display = "flex";
-    wrapper.style.gap = "5px";
+    wrapper.classList.add("folder-toggle-controls");
 
     const expandBtn = document.createElement("button");
     expandBtn.textContent = "Expand All";
-    expandBtn.style.padding = "3px 8px";
-    expandBtn.style.fontSize = "12px";
     expandBtn.addEventListener("click", expandAllFolders);
 
     const collapseBtn = document.createElement("button");
     collapseBtn.textContent = "Collapse All";
-    collapseBtn.style.padding = "3px 8px";
-    collapseBtn.style.fontSize = "12px";
     collapseBtn.addEventListener("click", collapseAllFolders);
 
     wrapper.appendChild(expandBtn);
@@ -169,14 +154,12 @@ function addSearchBox() {
             const expandCollapse = createExpandCollapseButtons();
 
             const searchContainer = document.createElement("div");
-            searchContainer.style.display = "flex";
-            searchContainer.style.alignItems = "center";
+            searchContainer.classList.add("journal-search-controls");
             searchContainer.appendChild(searchBox);
             searchContainer.appendChild(modeSwitch);
 
             const controlContainer = document.createElement("div");
-            controlContainer.style.display = "flex";
-            controlContainer.style.justifyContent = "flex-end";
+            controlContainer.classList.add("journal-folder-controls");
             controlContainer.appendChild(expandCollapse);
 
             creationControls.parentNode.insertBefore(controlContainer, creationControls);

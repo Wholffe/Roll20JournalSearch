@@ -1,0 +1,46 @@
+#journalSearch {
+    width: 95%;
+    padding: 5px;
+    margin: 5px auto;
+    display: block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.search-mode-toggle {
+    margin: 5px;
+}
+
+.folder-toggle-controls {
+    margin: 2px 5px;
+    display: flex;
+    gap: 4px;
+}
+
+.folder-toggle-controls button {
+    padding: 0 6px;
+    font-size: 12px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: #ccc;
+    line-height: 1;
+    height: auto;
+    min-height: 0;
+    transition: color 0.2s ease;
+}
+
+.folder-toggle-controls button:hover {
+    color: #007acc;
+}
+
+.journal-search-controls {
+    display: flex;
+    align-items: center;
+}
+
+.journal-folder-controls {
+    display: flex;
+    justify-content: flex-end;
+}

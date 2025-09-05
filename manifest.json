@@ -1,18 +1,29 @@
 {
   "manifest_version": 3,
   "name": "Roll20 Journal Search",
-  "version": "1.4",
+  "version": "1.5",
   "description": "Adds a search bar to the Roll20 journal to quickly find notes.",
   "content_scripts": [
     {
-      "matches": ["*://app.roll20.net/editor/*"],
-      "js": ["content/content.js"],
+      "matches": [
+        "*://app.roll20.net/editor/*"
+      ],
+      "js": [
+        "content/script.js"
+      ],
+      "css": [
+        "content/style.css"
+      ],
       "run_at": "document_idle"
     }
   ],
   "icons": {
     "128": "icons/document-search-icon.png"
   },
-  "permissions": ["scripting"],
-  "host_permissions": ["*://app.roll20.net/*"]
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://app.roll20.net/*"
+  ]
 }
