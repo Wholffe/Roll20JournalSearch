@@ -1,22 +1,9 @@
-function waitForElement(selector, callback, timeout = 10000) {
-    const startTime = Date.now();
-    const observer = new MutationObserver(() => {
-        const element = document.querySelector(selector);
-        if (element) {
-            observer.disconnect();
-            callback(element);
-        } else if (Date.now() - startTime > timeout) {
-            observer.disconnect();
-        }
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-}
-
 function createSearchBox() {
     const searchBox = document.createElement("input");
     searchBox.type = "text";
     searchBox.id = "journalSearch";
     searchBox.placeholder = "Search for item...";
+    searchBox.autocomplete = "off";
     return searchBox;
 }
 
@@ -27,6 +14,7 @@ function createModeSwitch() {
     const modeSwitch = document.createElement("input");
     modeSwitch.type = "checkbox";
     modeSwitch.id = "journalSearchModeSwitch";
+    modeSwitch.title = "Include folder names in search";
 
     const label = document.createElement("label");
     label.htmlFor = "journalSearchModeSwitch";
@@ -88,7 +76,7 @@ function searchEntries(filter) {
 
     folders.forEach(folder => {
         const visibleEntries = folder.querySelectorAll(".journalitem:not([style*='display: none'])");
-        folder.style.display = visibleEntries.length > 0 ? "" : "none";
+        folder.style.display = filter === "" || visibleEntries.length > 0 ? "" : "none";
     });
 }
 
@@ -147,35 +135,28 @@ function createExpandCollapseButtons() {
 }
 
 function addSearchBox() {
-    waitForElement("#vm_journal_creation_controls", (creationControls) => {
-        if (!document.getElementById("journalSearch")) {
-            const searchBox = createSearchBox();
-            const modeSwitch = createModeSwitch();
-            const expandCollapse = createExpandCollapseButtons();
+    const creationControls = document.getElementById("vm_journal_creation_controls");
+    if (!creationControls || document.getElementById("journalSearch")) return;
 
-            const searchContainer = document.createElement("div");
-            searchContainer.classList.add("journal-search-controls");
-            searchContainer.appendChild(searchBox);
-            searchContainer.appendChild(modeSwitch);
+    const searchBox = createSearchBox();
+    const modeSwitch = createModeSwitch();
+    const expandCollapse = createExpandCollapseButtons();
 
-            const controlContainer = document.createElement("div");
-            controlContainer.classList.add("journal-folder-controls");
-            controlContainer.appendChild(expandCollapse);
+    const searchContainer = document.createElement("div");
+    searchContainer.classList.add("journal-search-controls");
+    searchContainer.appendChild(searchBox);
+    searchContainer.appendChild(modeSwitch);
 
-            creationControls.parentNode.insertBefore(controlContainer, creationControls);
-            creationControls.parentNode.insertBefore(searchContainer, creationControls);
+    const controlContainer = document.createElement("div");
+    controlContainer.classList.add("journal-folder-controls");
+    controlContainer.appendChild(expandCollapse);
 
-            searchBox.addEventListener("keyup", filterEntries);
+    creationControls.parentNode.insertBefore(controlContainer, creationControls);
+    creationControls.parentNode.insertBefore(searchContainer, creationControls);
 
-            toggleSearchMode(true);
-        }
-    });
-}
+    searchBox.addEventListener("input", filterEntries);
 
-function observeJournalTab() {
-    waitForElement('li[title="Journal"] a[href="#journal"]', (journalTab) => {
-        journalTab.addEventListener("click", addSearchBox);
-    });
+    toggleSearchMode(true);
 }
 
 function observeDOMChanges() {
@@ -185,6 +166,5 @@ function observeDOMChanges() {
 
 let searchByFolder = false;
 
-observeJournalTab();
 observeDOMChanges();
 addSearchBox();
