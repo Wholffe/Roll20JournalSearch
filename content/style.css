@@ -4,8 +4,8 @@
     --journal-search-muted: #878787;
 }
 
-body.sheet-darkmode .journal-search-controls,
-body.sheet-darkmode .journal-folder-controls {
+.journal-search-controls.journal-search-dark,
+.journal-folder-controls.journal-search-dark {
     --journal-search-accent: #8d56a7;
     --journal-search-muted: #ccc;
 }

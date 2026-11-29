@@ -134,6 +134,16 @@ function createExpandCollapseButtons() {
     return wrapper;
 }
 
+function isDarkMode(element) {
+    const [r, g, b] = getComputedStyle(element).color.match(/\d+/g).map(Number);
+    return (r * 299 + g * 587 + b * 114) / 1000 > 128;
+}
+
+function updateTheme() {
+    const containers = document.querySelectorAll(".journal-search-controls, .journal-folder-controls");
+    containers.forEach(container => container.classList.toggle("journal-search-dark", isDarkMode(container)));
+}
+
 function addSearchBox() {
     const creationControls = document.getElementById("vm_journal_creation_controls");
     if (!creationControls || document.getElementById("journalSearch")) return;
@@ -155,7 +165,9 @@ function addSearchBox() {
     creationControls.parentNode.insertBefore(searchContainer, creationControls);
 
     searchBox.addEventListener("input", filterEntries);
+    searchBox.addEventListener("focus", updateTheme);
 
+    updateTheme();
     toggleSearchMode(true);
 }
 
