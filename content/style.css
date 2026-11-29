@@ -1,3 +1,15 @@
+.journal-search-controls,
+.journal-folder-controls {
+    --journal-search-accent: #464646;
+    --journal-search-muted: #878787;
+}
+
+body.sheet-darkmode .journal-search-controls,
+body.sheet-darkmode .journal-folder-controls {
+    --journal-search-accent: #8d56a7;
+    --journal-search-muted: #ccc;
+}
+
 #journalSearch {
     width: 95%;
     padding: 5px;
@@ -8,8 +20,19 @@
     font-size: 14px;
 }
 
+#journalSearch:focus {
+    border-color: var(--journal-search-accent);
+    box-shadow: none;
+    outline: none;
+}
+
 .search-mode-toggle {
     margin: 5px;
+}
+
+#journalSearchModeSwitch {
+    accent-color: var(--journal-search-accent);
+    cursor: pointer;
 }
 
 .folder-toggle-controls {
@@ -24,7 +47,7 @@
     background-color: transparent;
     border: none;
     cursor: pointer;
-    color: #ccc;
+    color: var(--journal-search-muted);
     line-height: 1;
     height: auto;
     min-height: 0;
@@ -32,7 +55,7 @@
 }
 
 .folder-toggle-controls button:hover {
-    color: #007acc;
+    color: var(--journal-search-accent);
 }
 
 .journal-search-controls {
