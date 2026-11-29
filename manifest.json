@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Journal Search for Roll20",
-  "version": "1.5",
+  "version": "1.0.6",
   "description": "Adds a search bar to the Roll20 journal to quickly find characters, handouts and notes. Not affiliated with Roll20.",
   "content_scripts": [
     {
