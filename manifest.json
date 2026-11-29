@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Roll20 Journal Search",
+  "name": "Journal Search for Roll20",
   "version": "1.5",
-  "description": "Adds a search bar to the Roll20 journal to quickly find notes.",
+  "description": "Adds a search bar to the Roll20 journal to quickly find characters, handouts and notes. Not affiliated with Roll20.",
   "content_scripts": [
     {
       "matches": [
@@ -20,10 +20,18 @@
   "icons": {
     "128": "icons/document-search-icon.png"
   },
-  "permissions": [
-    "scripting"
-  ],
   "host_permissions": [
     "*://app.roll20.net/*"
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "roll20-journal-search@wholffe",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
 }
